@@ -77,8 +77,8 @@ export interface ProjectEntry {
 export const projects = {
   vak: {
     title: "Verifiable Agent Kernel (VAK)",
-    stack: "Rust, Python, WASM, Cedar/ABAC",
-    text: "Deterministic control plane for LLM agents: least-privilege ABAC, WASM-sandboxed tools, Z3 formal verification before execution, 3-tier memory (Merkle DAG), multi-agent debate with quadratic-voting consensus, and a PRM fine-tuning toolkit. v1.0 with 80%+ test coverage; CI/CD on Docker and Kubernetes; LangChain/AutoGPT/MCP adapters.",
+    stack: "Rust, Python, Cedar/ABAC, WASM, MCP",
+    text: "Rust library that checks every tool call an LLM agent proposes against default-deny policy (Cedar or YAML ABAC), writes the decision to an RFC 9162 Merkle audit log before the call runs, and returns an Ed25519-signed receipt anyone can verify. Signed WASM skills run in a Wasmtime sandbox. Released 0.4.0 on crates.io (vak, vak-cli) and PyPI, with an MCP server and examples for LangGraph, the OpenAI Agents SDK and the Claude Agent SDK.",
     links: [{ label: "GitHub", url: "github.com/muzammil5539/Verifiable-Agent-Kernel-VAK-" }],
   },
   ragEngine: {

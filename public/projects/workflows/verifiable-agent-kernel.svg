@@ -9,20 +9,20 @@
 <line x1="300" y1="358" x2="232" y2="358" stroke="#c6f36b" stroke-width="2" marker-end="url(#a)"/>
 <rect x="30" y="150" width="200" height="92" rx="14" fill="#22302a" stroke="#c6f36b" stroke-opacity="0.5"/>
 <text x="44" y="174" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#c6f36b">01</text>
-<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="130" y="189">Agent action</tspan><tspan x="130" y="207">request</tspan></text>
+<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="130" y="189">Agent proposes a</tspan><tspan x="130" y="207">tool call</tspan></text>
 <rect x="300" y="150" width="200" height="92" rx="14" fill="#22302a" stroke="#c6f36b" stroke-opacity="0.5"/>
 <text x="314" y="174" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#c6f36b">02</text>
-<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="400" y="189">Cedar ABAC policy</tspan><tspan x="400" y="207">check</tspan></text>
+<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="400" y="198">Admit and budget</tspan></text>
 <rect x="570" y="150" width="200" height="92" rx="14" fill="#22302a" stroke="#c6f36b" stroke-opacity="0.5"/>
 <text x="584" y="174" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#c6f36b">03</text>
-<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="670" y="189">Z3 formal</tspan><tspan x="670" y="207">verification</tspan></text>
+<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="670" y="189">Cedar or ABAC</tspan><tspan x="670" y="207">policy decision</tspan></text>
 <rect x="570" y="312" width="200" height="92" rx="14" fill="#22302a" stroke="#c6f36b" stroke-opacity="0.5"/>
 <text x="584" y="336" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#c6f36b">04</text>
-<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="670" y="351">WASM-sandboxed</tspan><tspan x="670" y="369">tool</tspan></text>
+<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="670" y="351">Record in Merkle</tspan><tspan x="670" y="369">audit log</tspan></text>
 <rect x="300" y="312" width="200" height="92" rx="14" fill="#22302a" stroke="#c6f36b" stroke-opacity="0.5"/>
 <text x="314" y="336" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#c6f36b">05</text>
-<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="400" y="360">Merkle-DAG memory</tspan></text>
+<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#f2f2e9" text-anchor="middle"><tspan x="400" y="351">Run in WASM</tspan><tspan x="400" y="369">sandbox</tspan></text>
 <rect x="30" y="312" width="200" height="92" rx="14" fill="#c6f36b" stroke="#c6f36b" stroke-opacity="1"/>
 <text x="44" y="336" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" fill="#25483d">06</text>
-<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#18211f" text-anchor="middle"><tspan x="130" y="360">Verified result</tspan></text>
+<text font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#18211f" text-anchor="middle"><tspan x="130" y="360">Signed receipt</tspan></text>
 </svg>

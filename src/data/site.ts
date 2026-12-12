@@ -50,7 +50,7 @@ export const stackStrip = ["PyTorch", "TensorFlow", "scikit-learn", "CatBoost / 
 export const faqs = [
   {
     q: "What does Muzammil Nawaz Khan build?",
-    a: "He builds production machine learning, LLM and RAG systems in Python: healthcare claims classification and denial prediction, real-time voice AI agents, retrieval-augmented generation engines, and 3D medical image segmentation.",
+    a: "He builds production machine learning, LLM and RAG systems in Python: healthcare claims classification and denial prediction, real-time voice AI agents, retrieval-augmented generation engines, and 3D medical image segmentation. In Rust he builds infrastructure for AI agents: VAK, a kernel that policy-checks and audit-logs every tool call, and Agent Control Centre, a desktop app for approving and controlling agents.",
   },
   {
     q: "What results has he delivered?",
