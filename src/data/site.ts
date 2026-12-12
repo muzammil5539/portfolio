@@ -6,7 +6,7 @@ export const site = {
   tagline: "AI systems that ship, and keep working after launch.",
   summary:
     "AI engineer with 1+ year of production experience building machine learning, LLM and RAG systems in Python. Delivered a claims-classification system at 95% accuracy across 42,900+ cases, cut a claim denial rate from 3.2% to 2.4%, and cut inference costs 35% through prompt caching. Computer vision background in 3D MRI brain tumor segmentation (SegFormer3D, 85%+ Dice).",
-  location: { city: "Islamabad", country: "Pakistan", countryCode: "PK" },
+  location: { city: "Mianwali", country: "Pakistan", countryCode: "PK" },
   availability: "Open to remote work and relocation",
   email: "mnk.7muzammil86@gmail.com",
   phone: "+92 304 6395539",
@@ -58,7 +58,7 @@ export const faqs = [
   },
   {
     q: "Where is Muzammil based, and is he open to relocation?",
-    a: "He is based in Islamabad, Pakistan, and is open to remote work and relocation.",
+    a: "He is based in Mianwali, Punjab, Pakistan, and is open to remote work and relocation.",
   },
   {
     q: "What is his technical stack?",

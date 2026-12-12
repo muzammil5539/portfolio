@@ -10,7 +10,7 @@ export const person = {
   name: "Muzammil Nawaz Khan",
   email: "mnk.7muzammil86@gmail.com",
   phone: "+92 304 6395539",
-  location: "Islamabad, Pakistan",
+  location: "Mianwali, Punjab, Pakistan",
   linkedin: "linkedin.com/in/mnk539",
   github: "github.com/muzammil5539",
   portfolio: "muzammil-nawaz-khan.vercel.app",

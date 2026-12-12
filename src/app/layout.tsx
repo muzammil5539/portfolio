@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description,
-  keywords: ["AI Engineer", "Machine Learning", "LLM", "RAG", "Computer Vision", "Python", "PyTorch", "LangChain", "FastAPI", "Islamabad", "Pakistan"],
+  keywords: ["AI Engineer", "Machine Learning", "LLM", "RAG", "Computer Vision", "Python", "PyTorch", "LangChain", "FastAPI", "Mianwali", "Pakistan"],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
