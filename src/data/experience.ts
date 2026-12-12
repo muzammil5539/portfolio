@@ -9,8 +9,8 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
-    title: "Data Trainer",
-    company: "SME Solutions, Inc. via Deel - Remote",
+    title: "Data Annotator",
+    company: "SME Careers - Remote",
     date: "Aug 2026 - Present",
     description: [
       "Create and review detailed prompts and responses used to train AI models across varied topics.",

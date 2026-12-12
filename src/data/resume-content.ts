@@ -24,7 +24,7 @@ export interface Job {
 }
 
 export const jobs = {
-  sme: { title: "Data Trainer", company: "SME Solutions, Inc. (via Deel)", dates: "Aug 2026 – Present", place: "Remote, independent contractor" },
+  sme: { title: "Data Annotator", company: "SME Careers", dates: "Aug 2026 – Present", place: "Remote, independent contractor" },
   carecloud: { title: "Junior AI Engineer", company: "CareCloud (MTBC)", dates: "Jul 2025 – Aug 2026", place: "Islamabad, Pakistan" },
   suidhaga: { title: "Software / AI Engineer", company: "Suidhaga", dates: "Mar 2022 – Nov 2025", place: "Remote, part-time alongside studies" },
   freelance: { title: "Freelance AI Engineer", company: "Independent", dates: "Sep 2022 – Present", place: "Remote" },
@@ -39,7 +39,7 @@ export type JobId = keyof typeof jobs;
  * records appear; bullets without a figure lead with the outcome instead of inventing one.
  */
 export const bullets = {
-  // SME Solutions
+  // SME Careers
   sme_prompts:
     "Improved the quality of AI model training data by writing and reviewing detailed prompts and reference responses across varied technical and general topics, following strict rubrics.",
   sme_rank:
