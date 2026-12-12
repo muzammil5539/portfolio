@@ -35,11 +35,15 @@ const css = `
   .project { margin-top: 4px; break-inside: avoid-page; }
   .project .stack { color: #444; }
   .links { color: #1f4f9e; }
+  a { color: inherit; text-decoration: none; }
 `;
 
 function html(role, roleId) {
   const r = roleResumes[roleId];
-  const contact = [person.email, person.phone, person.location, person.linkedin, person.github, person.portfolio];
+  const a = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
+  const web = (url) => a(`https://${url}`, url);
+  // Plain text stays readable to ATS parsers; the anchors make the links clickable in the PDF.
+  const contact = [a(`mailto:${person.email}`, person.email), esc(person.phone), esc(person.location), web(person.linkedin), web(person.github), web(person.portfolio)];
   const exp = r.experience
     .map(({ job, bullets: ids }) => {
       const j = jobs[job];
@@ -51,7 +55,7 @@ function html(role, roleId) {
   const proj = r.projects
     .map((id) => {
       const p = projects[id];
-      const links = (p.links ?? []).map((l) => `${esc(l.label)}: ${esc(l.url)}`).join("  |  ");
+      const links = (p.links ?? []).map((l) => `${esc(l.label)}: ${web(l.url)}`).join("  |  ");
       return `<div class="project"><b>${esc(p.title)}</b> <span class="stack">(${esc(p.stack)})</span>: ${esc(p.text)}${links ? ` <span class="links">${links}</span>` : ""}</div>`;
     })
     .join("");
@@ -64,7 +68,7 @@ function html(role, roleId) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(person.name)} - ${esc(r.headline)}</title><style>${css}</style></head><body>
     <h1>${esc(person.name)}</h1>
     <div class="headline">${esc(r.headline)}</div>
-    <div class="contact">${contact.map((c) => `<span>${esc(c)}</span>`).join("")}</div>
+    <div class="contact">${contact.map((c) => `<span>${c}</span>`).join("")}</div>
     <h2>Summary</h2><p>${esc(r.summary)}</p>
     <h2>Skills</h2><div class="skills">${r.skills.map((s) => `<p><b>${esc(s.label)}:</b> ${esc(s.items)}</p>`).join("")}</div>
     <h2>Experience</h2>${exp}
