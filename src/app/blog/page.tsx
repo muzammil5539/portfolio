@@ -24,7 +24,7 @@ export default function BlogIndex() {
             Notes on LLMs, agents and how to evaluate them.
           </h1>
           <p className="max-w-2xl text-lg text-text-secondary">
-            Long-form analysis from the systems I build. <a href="/feed.xml" className="underline underline-offset-4 hover:text-foreground">RSS feed</a>
+            Long-form analysis from the systems I build, plus shorter notes first posted on LinkedIn. <a href="/feed.xml" className="underline underline-offset-4 hover:text-foreground">RSS feed</a>
           </p>
         </div>
 

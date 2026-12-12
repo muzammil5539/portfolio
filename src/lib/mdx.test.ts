@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { stripLeadingTitle, normalizeFrontmatter, extractHeadings, estimateReadTime, slugify } from './mdx';
+import { stripLeadingTitle, normalizeFrontmatter, extractHeadings, estimateReadTime, slugify, relatedPosts } from './mdx';
 
 describe('blog frontmatter', () => {
   it('accepts description or excerpt, ISO-normalises dates and ignores hand-written readTime', () => {
@@ -30,5 +30,29 @@ describe('stripLeadingTitle', () => {
   it('removes only a leading h1', () => {
     expect(stripLeadingTitle('\n# Title\n\ntext\n# Later')).toBe('\ntext\n# Later');
     expect(stripLeadingTitle('### Intro\ntext')).toBe('### Intro\ntext');
+  });
+});
+
+describe('linkedin and source fields', () => {
+  it('keeps https URLs and drops anything else', () => {
+    const ok = normalizeFrontmatter({ linkedin: 'https://www.linkedin.com/posts/x', source: 'https://hf.co/b', sourceTitle: 'B' }, 'x');
+    expect(ok).toMatchObject({ linkedin: 'https://www.linkedin.com/posts/x', source: 'https://hf.co/b', sourceTitle: 'B' });
+    const bad = normalizeFrontmatter({ linkedin: 'javascript:alert(1)', source: '/relative' }, 'x');
+    expect(bad.linkedin).toBeUndefined();
+    expect(bad.source).toBeUndefined();
+  });
+});
+
+describe('relatedPosts', () => {
+  it('ranks by shared tags, keeps date order on ties and skips the current post', () => {
+    const posts = [
+      { slug: 'a', tags: ['rag'] },
+      { slug: 'b', tags: ['rag', 'agents'] },
+      { slug: 'c', tags: ['agents'] },
+      { slug: 'd', tags: ['cv'] },
+    ];
+    const current = { slug: 'x', tags: ['rag', 'agents'] };
+    expect(relatedPosts(posts, current).map((p) => p.slug)).toEqual(['b', 'a', 'c']);
+    expect(relatedPosts(posts, posts[0]!).map((p) => p.slug)).toEqual(['b']);
   });
 });

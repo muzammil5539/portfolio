@@ -1,0 +1,29 @@
+---
+title: "Your agent's memory is graded on the wrong curve"
+excerpt: "Coding-agent history is mostly tool calls and tool outputs, not chat. Hugging Face's recall-eval shows why memory tools tested on chat logs fall apart on real sessions."
+date: "2026-12-11"
+tags: ["agents", "agent-memory", "rag", "evaluation"]
+linkedin: "https://www.linkedin.com/posts/mnk539_ai-artificialintelligence-aiengineering-activity-7537050894870192128-a18i"
+source: "https://huggingface.co/blog/recall-eval"
+sourceTitle: "Can Your Agent's Memory Find the Answer? Introducing recall-eval (Hugging Face)"
+---
+
+Ever ask your coding agent "what did we land on last week?" and get a shrug back? Most memory tools would shrug too.
+
+Hugging Face just published recall-eval, and the reason it exists is blunt: every existing memory benchmark was built from chat logs, but coding-agent history is mostly tool calls and tool outputs. Different shape, different problem.
+
+## What the numbers say
+
+The numbers back that up. Plain keyword search misses the answer message entirely for 19 to 33% of questions on real coding sessions. The same search nails it on regular chat almost 97% of the time.
+
+And a reranker can't recover what the first pass already dropped. If your retrieval stage is weak, swapping rerankers won't save you.
+
+## What actually worked
+
+What actually worked for their own tool: attaching the full exchange (the prompt around an answer, not just the isolated line) instead of bare chunks. That one change added 15 to 30 points of recall on coding transcripts. Barely moved chat at all.
+
+## My take
+
+If you're shipping agent memory and only testing it against chat-style eval sets, you're grading on the wrong curve. Coding transcripts behave nothing like conversation.
+
+So it's worth asking: what has your agent's memory actually been tested on, real session transcripts, or chat logs dressed up as one?

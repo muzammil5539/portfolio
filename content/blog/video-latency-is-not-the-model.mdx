@@ -1,0 +1,29 @@
+---
+title: "Where video-generation latency actually goes"
+excerpt: "Apple's FastFrames found VAE decoding and KV-cache updates eating over half of inference time. Profile the plumbing before you shrink the model."
+date: "2026-11-20"
+tags: ["inference", "genai", "computer-vision", "latency"]
+linkedin: "https://www.linkedin.com/posts/mnk539_ai-artificialintelligence-aiengineering-activity-7529441363462070272-pz7k"
+source: "https://huggingface.co/papers/2611.23226"
+sourceTitle: "FastFrames: Video Generation at Interactive Latency (paper on Hugging Face)"
+---
+
+Spent part of this week picking apart where video-generation latency actually goes. Turns out it's not the diffusion model.
+
+## The plumbing, not the model
+
+Apple just published FastFrames, an autoregressive video model built for interactive latency. Their profiling found something most teams never check: VAE decoding and KV-cache updates were eating over half of total inference time.
+
+Not the DiT passes. Not attention. The decoding and caching plumbing (the stuff that never shows up in a demo video).
+
+## What they got by fixing it
+
+So they swapped those pieces for lighter alternatives. Result: a 1.3B model hitting 36ms per frame, 28 frames a second, on a single B200. And it matches the quality of a model running nearly 8x slower.
+
+Their 14B version pushes 45ms per frame across an 8-GPU node, with noticeably better realism.
+
+## The part people skip
+
+This is the part people skip when they're chasing speed. Everyone reaches for a smaller model or quantization first. But if half your latency budget is sitting in decode and cache logic nobody profiled, no amount of distillation fixes that.
+
+If you're building anything with video generation in the loop, have you actually profiled where the milliseconds go, or just assumed it's the model?

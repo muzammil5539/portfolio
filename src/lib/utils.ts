@@ -12,5 +12,6 @@ export function cn(...inputs: ClassValue[]) {
 export function formatBlogDate(date: string): string {
   const parsed = new Date(date);
   if (Number.isNaN(parsed.getTime())) return date;
-  return parsed.toLocaleDateString("en-US", { year: "numeric", month: "long" });
+  // UTC: an ISO date is midnight UTC, so a local zone west of UTC would show the day before.
+  return parsed.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }

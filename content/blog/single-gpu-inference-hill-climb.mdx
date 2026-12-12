@@ -1,0 +1,31 @@
+---
+title: "40% faster inference on one GPU, with zero model changes"
+excerpt: "Hugging Face pointed a coding agent at one RTX PRO 6000 serving Inkling 2 Mini and took decode from 136 to 190.6 tok/s. The method matters more than the number."
+date: "2026-11-26"
+tags: ["inference", "llms", "mlops", "benchmarking"]
+linkedin: "https://www.linkedin.com/posts/mnk539_ai-artificialintelligence-aiengineering-activity-7531615394177048577-GnFp"
+source: "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb"
+sourceTitle: "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000 (Hugging Face)"
+---
+
+40% more tokens per second. One GPU. Zero model changes.
+
+Hugging Face gave a coding agent a fixed experimental protocol and pointed it at a single RTX PRO 6000 serving Inkling 2 Mini for an afternoon. Swap SGLang for vLLM nightly, turn on speculative decoding with 7 draft tokens, fix two memory flags. Single-user decode went from 136 to 190.6 tok/s.
+
+## The method beats the number
+
+That's 95% of the GPU's actual memory-bandwidth ceiling, so there's basically nowhere left to go without a better drafter.
+
+But what I like here isn't the number. It's the method. Every flag change got bracketed between two control runs (control, candidate, control), and anything that didn't beat both got thrown out. No "it felt faster."
+
+## The bug that wasn't a flag
+
+And the nastiest bug wasn't even a flag. vLLM quietly raised its default GPU memory utilization between versions and OOM'd the drafter. Took 200 log lines of digging to find it.
+
+I've burned whole afternoons on exactly that kind of buried error.
+
+## The takeaway
+
+If you're serving open models on a single card, your real ceiling is probably closer than you think. You just have to measure it instead of guessing it.
+
+The full numbers, losing configs included, are in the source write-up. What's the worst "fixed it, don't know why" bug you've chased down in an inference stack?
