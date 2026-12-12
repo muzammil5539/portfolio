@@ -13,6 +13,11 @@ export interface BlogPost {
   tags: string[];
   /** Optional cover image path (e.g. /blog/covers/foo.png). */
   cover?: string;
+  /** URL of the LinkedIn post this blog was first published as. */
+  linkedin?: string;
+  /** URL and title of the article the post discusses. */
+  source?: string;
+  sourceTitle?: string;
   /** Drafts are hidden from the index, feed, sitemap and static routes in production builds. */
   draft: boolean;
   content: string;
@@ -73,7 +78,26 @@ export function normalizeFrontmatter(
     tags,
     cover: typeof data.cover === 'string' && data.cover ? data.cover : undefined,
     draft: data.draft === true,
+    linkedin: httpsUrl(data.linkedin),
+    source: httpsUrl(data.source),
+    sourceTitle: typeof data.sourceTitle === 'string' && data.sourceTitle ? data.sourceTitle : undefined,
   };
+}
+
+/** Keeps only absolute https URLs, so a typo can't render a relative or javascript: link. */
+function httpsUrl(value: unknown): string | undefined {
+  return typeof value === 'string' && /^https:\/\/[^\s]+$/.test(value) ? value : undefined;
+}
+
+/** Up to `limit` other posts, ranked by shared tags, then by date (posts arrive newest first). */
+export function relatedPosts<T extends { slug: string; tags: string[] }>(posts: T[], current: T, limit = 3): T[] {
+  return posts
+    .filter((p) => p.slug !== current.slug)
+    .map((p, i) => ({ p, i, score: p.tags.filter((t) => current.tags.includes(t)).length }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, limit)
+    .map((x) => x.p);
 }
 
 /** Drops a leading `# Title` line: the post page renders the frontmatter title itself. */

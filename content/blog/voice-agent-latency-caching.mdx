@@ -1,0 +1,29 @@
+---
+title: "What a talking Halloween door taught me about voice-agent latency"
+excerpt: "Nvidia's pirate-ship voice agent dropped from 1.70s to 0.72s with cached responses on the same hardware. Caching and pipeline design beat model swaps."
+date: "2026-11-02"
+tags: ["voice-ai", "agents", "latency", "mlops"]
+linkedin: "https://www.linkedin.com/posts/mnk539_ai-artificialintelligence-aiengineering-activity-7522919988274409475--3nc"
+source: "https://huggingface.co/blog/nvidia/nemotron-halloween"
+sourceTitle: "Nemotron Halloween: building a talking pirate house (NVIDIA on Hugging Face)"
+---
+
+Someone at Nvidia built a talking Halloween decoration. And it taught a masterclass in real-time voice pipelines.
+
+## The build
+
+The project: a grumpy pirate-ship garage door that listens to trick-or-treaters and roasts them back in character, fully local on two workstation GPUs. No cloud call involved.
+
+ASR catches the speech, a quantized ~8B model (Nemotron 3.5 Bolt) generates the reply, a LoRA keeps the personality locked in, and TTS speaks it back while Audio2Face animates the mouth.
+
+## The number worth remembering
+
+End-of-speech-to-audio latency sat at 1.70 seconds running the full generation path. Switch to cached responses (pre-rendered text and audio for the common lines) and that drops to 0.72 seconds. Same hardware. Same model. Just smarter caching.
+
+## The lesson I keep relearning
+
+That's the lesson I keep relearning on voice-agent builds. Swapping in a bigger or faster model buys you maybe 10% on latency. Caching and pipeline design buy you the other 90%.
+
+Before reaching for a newer model to fix slow responses, profile what fraction of your traffic hits predictable, cacheable paths.
+
+What's your actual p50 latency on a voice or chat agent in production, and where did the time actually go when you profiled it?

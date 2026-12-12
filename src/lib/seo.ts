@@ -78,7 +78,7 @@ export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
   })),
 });
 
-export const blogPostingSchema = (post: { slug: string; title: string; excerpt: string; date: string; tags: string[]; cover?: string }) => ({
+export const blogPostingSchema = (post: { slug: string; title: string; excerpt: string; date: string; tags: string[]; cover?: string; linkedin?: string; source?: string }) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: post.title,
@@ -90,6 +90,8 @@ export const blogPostingSchema = (post: { slug: string; title: string; excerpt: 
   mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
   author: { "@id": absoluteUrl("/#person") },
   publisher: { "@id": absoluteUrl("/#person") },
+  ...(post.linkedin ? { sameAs: post.linkedin } : {}),
+  ...(post.source ? { isBasedOn: post.source } : {}),
 });
 
 export const faqSchema = () => ({

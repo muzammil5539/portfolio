@@ -1,0 +1,33 @@
+---
+title: "Price your agents per task, not per token"
+excerpt: "Meta's Muse Ember has the same sticker price as its rivals, yet finishes a task for $0.14 against $0.41. The difference is how much each model writes."
+date: "2026-11-11"
+tags: ["agents", "llms", "cost", "agentic-ai"]
+linkedin: "https://www.linkedin.com/posts/mnk539_ai-artificialintelligence-aiengineering-activity-7526179985657831424-oBJK"
+source: "https://research.meta.ai/blog/muse-ember"
+sourceTitle: "Introducing Our Smallest, Most Efficient Model: Muse Ember (Meta AI Research)"
+---
+
+Meta just quietly solved a headache I've been fighting with agent pipelines for months.
+
+They dropped Muse Ember this week. Their smallest model yet, built purely for high-volume agent work. $0.10 per million input tokens, $0.50 output, basically the same sticker price as Claude Haiku 5.5 and GPT-6 Luna.
+
+## Cheaper per task, not per token
+
+Here's the part that actually matters, though. Ember isn't cheaper per token. It's cheaper per task.
+
+On Artificial Analysis's benchmark, Ember finishes a task for about $0.14. Haiku needs $0.41 for the same job, mostly because it writes almost three times the output to get there: 298M tokens versus Ember's 115M in their test run.
+
+That's the real lesson for anyone running agents at scale. Stop pricing your pipeline by the token. Start pricing it by the completed task.
+
+I've watched teams swap in a "cheaper" model and still blow their budget because it rambles twice as long to land the same answer.
+
+## Read the fine print
+
+One catch. Push past 200K input tokens and the price triples. Read the fine print before you architect around the headline number.
+
+## Planner and executor
+
+Meta pairs this with Muse Wonder for planning, Ember for execution. Planner thinks, executor grinds through the repetitive work cheaply.
+
+Are you tracking agent spend per token, or per finished task?

@@ -1,0 +1,31 @@
+---
+title: "A tokenizer swap that cut inference cost by 77%"
+excerpt: "VocabX shrank a Qwen3-4B essay grader's output vocabulary from 152K to 65K rows. Output got shorter, quality went up, and small specialized models stopped being a compromise."
+date: "2026-10-22"
+tags: ["llms", "inference", "cost", "slm"]
+linkedin: "https://www.linkedin.com/posts/mnk539_ai-artificialintelligence-aiengineering-activity-7518933156130017280-DXAI"
+source: "https://huggingface.co/blog/Dharma-AI/vocabx-vocabulary-specialization"
+sourceTitle: "How Specializing the Vocabulary of SLMs Can Cut Inference Cost by 77% in Real Applications (Hugging Face)"
+---
+
+A tokenizer swap just cut inference cost by 77%. No bigger GPU. No new training run.
+
+Researchers building VocabX ran it on a Portuguese essay grader on Qwen3-4B. They shrank the output vocabulary from about 152,000 rows to 65,000, keeping only what the task actually generates. Output length fell from 350 tokens to 101. Quality went up too, from 0.703 to 0.810.
+
+## The cost nobody budgets for
+
+Here's what got me: every generated token in that setup cost roughly 7.4x what an input token cost. Nobody budgets for that.
+
+We obsess over bigger context windows and bigger models, but the output layer you're dragging through every decode step is just sitting there, mostly unused, billed anyway.
+
+## Why small models stop being a compromise
+
+And this is the part that excites me. Once vocabulary specialization is this cheap and this reliable (they tested it across Qwen3, Llama-3.1, and Gemma-3, beating competing methods in all 15 domain and model combos), small specialized models stop being a compromise.
+
+A tuned 4B model starts beating the frontier model you're renting by the token. That changes who can afford to ship AI, not just how fast it runs.
+
+## Read the ablations
+
+Worth reading the ablations too. Span miners alone accounted for over half the token reduction on their own.
+
+If you're running a domain-specific SLM in production, have you actually measured what your output vocabulary costs you per generated token?

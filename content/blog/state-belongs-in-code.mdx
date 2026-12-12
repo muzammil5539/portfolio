@@ -1,0 +1,27 @@
+---
+title: "Don't let the model hold your state"
+excerpt: "Ai2's StateBench shows frontier models falling to 13% or worse when updates chain together. Cart totals and config diffs belong in a database, not the prompt."
+date: "2026-11-05"
+tags: ["agents", "llms", "evaluation", "benchmarking"]
+linkedin: "https://www.linkedin.com/posts/mnk539_ai-artificialintelligence-aiengineering-activity-7524005584078237697-ABqT"
+source: "https://huggingface.co/blog/allenai/statebench"
+sourceTitle: "StateBench: Testing how language models track state changes over long documents (Ai2 on Hugging Face)"
+---
+
+Spent last week geeking out on something most agent builders quietly ignore: state tracking.
+
+Ai2 just dropped StateBench, a benchmark testing whether LLMs actually track values as they change across long documents. Not just recall them. Update them correctly when one thing depends on another. Think swapping two variables, not remembering a birthdate.
+
+## The results are humbling
+
+Claude Opus 5.5, GPT-6, and Gemini 3.8 Flash all look solid on simple assignments. But chain a few updates together (A takes B's value, B takes C's) and accuracy on long sequences falls to 13% or worse.
+
+The weird part? Models that crush RULER-style retrieval tests go near-chance when the exact same info shows up as spreadsheet edits instead of plain prose. Format breaks things nobody saw coming.
+
+## What I do instead
+
+I stopped letting models hold state inside the prompt a long time ago. Cart totals. Config diffs. Multi-step edits. All of it lives in a database now, verified in code, never trusted to context alone.
+
+StateBench basically confirms that paranoia was earned.
+
+If you're building agents right now, are you trusting the model's memory of state, or pulling it out into code?

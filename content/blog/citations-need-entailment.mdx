@@ -1,0 +1,27 @@
+---
+title: "A citation is not proof: add an entailment pass to your RAG"
+excerpt: "Google DeepMind's Antigravity checks both whether references exist and whether they back the claim. Most RAG apps only solve the first problem."
+date: "2026-12-03"
+tags: ["rag", "evaluation", "mlops", "hallucination"]
+linkedin: "https://www.linkedin.com/posts/mnk539_ai-artificialintelligence-aiengineering-activity-7534152246964621313-NIpw"
+source: "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+sourceTitle: "Google Antigravity: Agentic Scientific Literature Workflows (Google DeepMind)"
+---
+
+Citing a source doesn't mean the source backs you up. Nobody wants to hear that.
+
+Google DeepMind just shipped two new skills for its Antigravity workbench: one checks whether a paper's references actually exist, the other checks whether the cited paper actually supports the claim attached to it. Different problems. Most of us building AI apps only ever solve the first one.
+
+## The number that got me
+
+Their reference-existence checker hit 90% precision but only 70% recall. So even a model built specifically to catch fake citations missed three out of ten real problems.
+
+And that's the easy check. The harder one, claim entailment, is where RAG systems quietly fall apart in production. Your pipeline retrieved a real document. Great. Did it actually say what your model claimed it said? Most teams never ask.
+
+## What I do about it
+
+I've shipped RAG systems that pass every "did we cite something" test and still hallucinate meaning from real sources.
+
+Add an entailment pass. It costs tokens. Ship it anyway.
+
+So what's catching the ungrounded-claim problem in your stack right now, or is it still on the to-do list?
