@@ -6,7 +6,7 @@ export const site = {
   tagline: "AI systems that ship, and keep working after launch.",
   summary:
     "AI engineer with 1+ year of production experience building machine learning, LLM and RAG systems in Python. Delivered a claims-classification system at 95% accuracy across 42,900+ cases, cut a claim denial rate from 3.2% to 2.4%, and cut inference costs 35% through prompt caching. Computer vision background in 3D MRI brain tumor segmentation (SegFormer3D, 85%+ Dice).",
-  location: { city: "Islamabad", country: "Pakistan", countryCode: "PK" },
+  location: { city: "Mianwali", country: "Pakistan", countryCode: "PK" },
   availability: "Open to remote work and relocation",
   email: "mnk.7muzammil86@gmail.com",
   phone: "+92 304 6395539",
@@ -31,7 +31,7 @@ export const site = {
   ],
   alumniOf: { name: "National University of Sciences and Technology (NUST)", url: "https://nust.edu.pk" },
   employers: [
-    { name: "SME Solutions, Inc. (via Deel)", role: "Data Trainer", period: "Aug 2026 – present" },
+    { name: "SME Careers", role: "Data Annotator", period: "Aug 2026 – present" },
     { name: "CareCloud (MTBC)", role: "Junior AI Engineer", period: "Jul 2025 – Aug 2026" },
     { name: "Suidhaga", role: "Software / AI Engineer", period: "Mar 2022 – Nov 2025" },
     { name: "Risetech", role: "AI/ML Research Intern", period: "Jul 2024 – Aug 2024" },
@@ -50,7 +50,7 @@ export const stackStrip = ["PyTorch", "TensorFlow", "scikit-learn", "CatBoost / 
 export const faqs = [
   {
     q: "What does Muzammil Nawaz Khan build?",
-    a: "He builds production machine learning, LLM and RAG systems in Python: healthcare claims classification and denial prediction, real-time voice AI agents, retrieval-augmented generation engines, and 3D medical image segmentation.",
+    a: "He builds production machine learning, LLM and RAG systems in Python: healthcare claims classification and denial prediction, real-time voice AI agents, retrieval-augmented generation engines, and 3D medical image segmentation. In Rust he builds infrastructure for AI agents: VAK, a kernel that policy-checks and audit-logs every tool call, and Agent Control Centre, a desktop app for approving and controlling agents.",
   },
   {
     q: "What results has he delivered?",
@@ -58,7 +58,7 @@ export const faqs = [
   },
   {
     q: "Where is Muzammil based, and is he open to relocation?",
-    a: "He is based in Islamabad, Pakistan, and is open to remote work and relocation.",
+    a: "He is based in Mianwali, Punjab, Pakistan, and is open to remote work and relocation.",
   },
   {
     q: "What is his technical stack?",

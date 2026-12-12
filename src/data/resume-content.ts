@@ -10,7 +10,7 @@ export const person = {
   name: "Muzammil Nawaz Khan",
   email: "mnk.7muzammil86@gmail.com",
   phone: "+92 304 6395539",
-  location: "Islamabad, Pakistan",
+  location: "Mianwali, Punjab, Pakistan",
   linkedin: "linkedin.com/in/mnk539",
   github: "github.com/muzammil5539",
   portfolio: "muzammil-nawaz-khan.vercel.app",
@@ -24,7 +24,7 @@ export interface Job {
 }
 
 export const jobs = {
-  sme: { title: "Data Trainer", company: "SME Solutions, Inc. (via Deel)", dates: "Aug 2026 – Present", place: "Remote, independent contractor" },
+  sme: { title: "Data Annotator", company: "SME Careers", dates: "Aug 2026 – Present", place: "Remote, independent contractor" },
   carecloud: { title: "Junior AI Engineer", company: "CareCloud (MTBC)", dates: "Jul 2025 – Aug 2026", place: "Islamabad, Pakistan" },
   suidhaga: { title: "Software / AI Engineer", company: "Suidhaga", dates: "Mar 2022 – Nov 2025", place: "Remote, part-time alongside studies" },
   freelance: { title: "Freelance AI Engineer", company: "Independent", dates: "Sep 2022 – Present", place: "Remote" },
@@ -35,7 +35,7 @@ export type JobId = keyof typeof jobs;
 
 /** Bullet pool, keyed so each role resume can pick and order them. */
 export const bullets = {
-  // SME Solutions
+  // SME Careers
   sme_prompts: "Create and review detailed prompts and responses used to train AI models across varied topics.",
   sme_rank: "Evaluate and rank AI model responses to improve accuracy in different contexts.",
   sme_bias: "Test models for inaccuracies and bias, validating their applicability in the target domains.",
@@ -77,8 +77,8 @@ export interface ProjectEntry {
 export const projects = {
   vak: {
     title: "Verifiable Agent Kernel (VAK)",
-    stack: "Rust, Python, WASM, Cedar/ABAC",
-    text: "Deterministic control plane for LLM agents: least-privilege ABAC, WASM-sandboxed tools, Z3 formal verification before execution, 3-tier memory (Merkle DAG), multi-agent debate with quadratic-voting consensus, and a PRM fine-tuning toolkit. v1.0 with 80%+ test coverage; CI/CD on Docker and Kubernetes; LangChain/AutoGPT/MCP adapters.",
+    stack: "Rust, Python, Cedar/ABAC, WASM, MCP",
+    text: "Rust library that checks every tool call an LLM agent proposes against default-deny policy (Cedar or YAML ABAC), writes the decision to an RFC 9162 Merkle audit log before the call runs, and returns an Ed25519-signed receipt anyone can verify. Signed WASM skills run in a Wasmtime sandbox. Released 0.4.0 on crates.io (vak, vak-cli) and PyPI, with an MCP server and examples for LangGraph, the OpenAI Agents SDK and the Claude Agent SDK.",
     links: [{ label: "GitHub", url: "github.com/muzammil5539/Verifiable-Agent-Kernel-VAK-" }],
   },
   ragEngine: {

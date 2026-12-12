@@ -3,7 +3,14 @@
  * Rendered by components/projects/WorkflowDiagram.tsx (theme-aware) and by scripts/generate-workflows.mjs (static SVG).
  */
 export const workflows: Record<string, string[]> = {
-  "verifiable-agent-kernel": ["Agent action request", "Cedar ABAC policy check", "Z3 formal verification", "WASM-sandboxed tool", "Merkle-DAG memory", "Verified result"],
+  "verifiable-agent-kernel": ["Agent proposes a tool call", "Admit and budget", "Cedar or ABAC policy decision", "Record in Merkle audit log", "Run in WASM sandbox", "Signed receipt"],
+  "agent-control-centre": ["Agent asks to act", "acc hook or acc ask", "Risk level and protected files", "Approve or deny in the HUD", "Answer bound to that request", "History and alerts"],
+  "weather-aware-truck-routing": ["Origin, destination, departure, load", "Three OSRM routes", "Checkpoints every 10 to 50 miles", "Forecast at each ETA", "Risk scored per checkpoint", "Safest route recommended"],
+  "defect-detection-system": ["NEU-DET images", "ResNet-18 fine-tune", "Evaluate on held-out set", "ONNX export with parity gate", "Publish to bucket with sha256", "FastAPI /predict"],
+  "vak-agent-skills": ["Agent and its tools", "Threat model", "Default-deny policy", "Policy review", "Hardened hook config", "Verified audit log"],
+  "job-board-search": ["Keywords and locations", "Lever, Ashby, Greenhouse and more", "Whole-word filter", "jobs.json and jobs.html", "Resume score against a JD"],
+  "antigravity-downloader": ["Paste a link or schedule", "SQLite job queue", "yt-dlp download", "ffmpeg merge or convert", "Resume after restart"],
+  "collaborative-docs-editor": ["Sign in", "Create or import a document", "Sanitise to an HTML subset", "TipTap editor with autosave", "Share as editor or viewer"],
   "claims-classification": ["Claims data", "Feature engineering", "CatBoost, XGBoost, AutoGluon", "Category prediction", "Staff feedback", "Daily retraining"],
   "eld-trip-planner": ["Trip inputs", "Nominatim geocoding", "OSRM route", "FMCSA hours-of-service rules", "Daily ELD log sheets", "Leaflet map"],
   "fuel-route-optimizer": ["Route request", "~8,150 geocoded stations", "OSRM routing", "8-mile corridor filter", "Dijkstra cheapest plan", "Fuel stops"],
