@@ -262,10 +262,10 @@ export const roleResumes: Record<RoleId, RoleResume> = {
     skills: [aiSkills.genai!, aiSkills.ml!, aiSkills.voice!, aiSkills.agentInfra!, aiSkills.backend!, aiSkills.domain!],
     experience: [
       { job: "sme", bullets: ["sme_prompts", "sme_rank", "sme_bias"] },
-      { job: "carecloud", bullets: ["cc_class", "cc_ftpr", "cc_n8n", "cc_voice", "cc_val", "cc_pipe_short"] },
+      { job: "carecloud", bullets: ["cc_class", "cc_ftpr", "cc_n8n", "cc_voice", "cc_val"] },
       { job: "suidhaga", bullets: ["su_stack", "su_ds"] },
       { job: "freelance", bullets: ["fl_all"] },
-      { job: "risetech", bullets: ["rt_bench", "rt_award"] },
+      { job: "risetech", bullets: ["rt_bench"] },
     ],
     projects: ["vak", "acc", "ragEngine", "agent", "summarizer"],
     certifications: [0, 1, 2, 3, 4, 5, 6, 7],
