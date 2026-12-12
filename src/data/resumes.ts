@@ -7,22 +7,22 @@ export const resumeRoles = [
     file: "/resumes/Muzammil-Nawaz-Khan-AI-Engineer.pdf",
   },
   {
+    id: "llm-agent-engineer",
+    label: "LLM & Agent Engineer",
+    blurb: "Agent infrastructure, MCP, tool-call safety",
+    file: "/resumes/Muzammil-Nawaz-Khan-LLM-Agent-Engineer.pdf",
+  },
+  {
     id: "ml-engineer",
     label: "Machine Learning Engineer",
     blurb: "Production models, retraining, serving",
     file: "/resumes/Muzammil-Nawaz-Khan-ML-Engineer.pdf",
   },
   {
-    id: "data-scientist",
-    label: "Data Scientist",
-    blurb: "Analysis, forecasting, classification",
-    file: "/resumes/Muzammil-Nawaz-Khan-Data-Scientist.pdf",
-  },
-  {
-    id: "software-engineer",
-    label: "Software Engineer",
-    blurb: "Full-stack, Django, FastAPI, Next.js",
-    file: "/resumes/Muzammil-Nawaz-Khan-Software-Engineer.pdf",
+    id: "backend-engineer",
+    label: "Backend Engineer (Python & Rust)",
+    blurb: "FastAPI, Django, Rust libraries",
+    file: "/resumes/Muzammil-Nawaz-Khan-Backend-Engineer.pdf",
   },
   {
     id: "computer-vision-engineer",
