@@ -24,7 +24,7 @@ export interface Job {
 }
 
 export const jobs = {
-  sme: { title: "Data Trainer", company: "SME Solutions, Inc. (via Deel)", dates: "Aug 2026 – Present", place: "Remote, independent contractor" },
+  sme: { title: "Data Annotator", company: "SME Careers", dates: "Aug 2026 – Present", place: "Remote, independent contractor" },
   carecloud: { title: "Junior AI Engineer", company: "CareCloud (MTBC)", dates: "Jul 2025 – Aug 2026", place: "Islamabad, Pakistan" },
   suidhaga: { title: "Software / AI Engineer", company: "Suidhaga", dates: "Mar 2022 – Nov 2025", place: "Remote, part-time alongside studies" },
   freelance: { title: "Freelance AI Engineer", company: "Independent", dates: "Sep 2022 – Present", place: "Remote" },
@@ -35,7 +35,7 @@ export type JobId = keyof typeof jobs;
 
 /** Bullet pool, keyed so each role resume can pick and order them. */
 export const bullets = {
-  // SME Solutions
+  // SME Careers
   sme_prompts: "Create and review detailed prompts and responses used to train AI models across varied topics.",
   sme_rank: "Evaluate and rank AI model responses to improve accuracy in different contexts.",
   sme_bias: "Test models for inaccuracies and bias, validating their applicability in the target domains.",

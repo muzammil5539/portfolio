@@ -31,7 +31,7 @@ export const site = {
   ],
   alumniOf: { name: "National University of Sciences and Technology (NUST)", url: "https://nust.edu.pk" },
   employers: [
-    { name: "SME Solutions, Inc. (via Deel)", role: "Data Trainer", period: "Aug 2026 – present" },
+    { name: "SME Careers", role: "Data Annotator", period: "Aug 2026 – present" },
     { name: "CareCloud (MTBC)", role: "Junior AI Engineer", period: "Jul 2025 – Aug 2026" },
     { name: "Suidhaga", role: "Software / AI Engineer", period: "Mar 2022 – Nov 2025" },
     { name: "Risetech", role: "AI/ML Research Intern", period: "Jul 2024 – Aug 2024" },
