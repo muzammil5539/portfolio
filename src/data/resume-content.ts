@@ -268,7 +268,7 @@ export const roleResumes: Record<RoleId, RoleResume> = {
       { job: "risetech", bullets: ["rt_bench"] },
     ],
     projects: ["vak", "acc", "ragEngine", "agent", "summarizer"],
-    certifications: [0, 1, 2, 3, 4, 5, 6, 7],
+    certifications: [0, 1, 2, 4, 5, 7],
   },
   "llm-agent-engineer": {
     headline: "LLM & Agent Engineer",
