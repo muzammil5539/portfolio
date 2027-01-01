@@ -19,7 +19,7 @@ jobs:
       - run: npm test
       - run: npm run lint:strict
       - run: npx playwright-core install --with-deps chromium
-      - run: npm run resumes
+      - run: CHROME_PATH=$(find ~/.cache/ms-playwright -type f \( -name chrome -o -name chrome-headless-shell \) | head -1) npm run resumes
       - run: |
           sudo apt-get install -y -qq poppler-utils > /dev/null
           for f in public/resumes/*.pdf; do echo "$f $(pdfinfo "$f" | grep Pages)"; done
