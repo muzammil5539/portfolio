@@ -25,6 +25,8 @@ export interface Project {
   video?: string;
   github?: string;
   live?: string;
+  /** Extra named links, for a project with more than one site. */
+  links?: { label: string; href: string }[];
 }
 
 export const categories: Record<ProjectCategory, { label: string; text: string; dot: string; tint: string }> = {
@@ -457,6 +459,36 @@ export const projects: Project[] = [
     image: "/projects/workflows/self-healing-browser-agent.svg",
     workflow: "/projects/workflows/self-healing-browser-agent.svg",
     github: "https://github.com/muzammil5539/self-healing-browser-agent",
+  },
+  {
+    id: "ai-directed-courses-and-books",
+    title: "AI-Directed Courses, Books and Shop",
+    category: "genai",
+    size: "sm",
+    outcome: "Courses, books and a working shop, produced by directing AI",
+    description:
+      "Directed AI to produce text courses, PDF books and the shop that sells them: the websites, checkout and paid downloads. The work was deciding what to make and making the calls, not doing every job by hand. The featured course, Break Your Agent First, teaches developers and testers how to test an AI agent.",
+    problem:
+      "Selling a course or a book takes more than writing it. It also needs a website, a checkout and a way to deliver what was paid for.",
+    approach: [
+      "Directed AI to write the courses and books and to build the websites that sell them",
+      "Made the calls on what to sell, the price and the refund terms",
+      "Checkout runs through Polar, which gives the buyer a key that opens what they bought",
+      "Paid lessons stay locked until a key is entered",
+    ],
+    results: [
+      "A shop for PDF books and text courses is live on the web",
+      "The featured course has eight modules, a final task and four bonus lessons, with labs that run offline",
+      "Its first lesson is free to read",
+    ],
+    stack: ["Generative AI", "Cloudflare Pages", "Polar", "Python labs"],
+    tags: ["Generative AI", "Courses", "Cloudflare Pages", "Polar"],
+    image: "/projects/workflows/ai-directed-courses-and-books.svg",
+    workflow: "/projects/workflows/ai-directed-courses-and-books.svg",
+    links: [
+      { label: "The course", href: "https://agent-testing-course.pages.dev" },
+      { label: "The shop", href: "https://plain-pdf-books.pages.dev" },
+    ],
   },
   {
     id: "vak-agent-skills",

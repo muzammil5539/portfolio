@@ -8,6 +8,7 @@ export const workflows: Record<string, string[]> = {
   "weather-aware-truck-routing": ["Origin, destination, departure, load", "Three OSRM routes", "Checkpoints every 10 to 50 miles", "Forecast at each ETA", "Risk scored per checkpoint", "Safest route recommended"],
   "defect-detection-system": ["NEU-DET images", "ResNet-18 fine-tune", "Evaluate on held-out set", "ONNX export with parity gate", "Publish to bucket with sha256", "FastAPI /predict"],
   "self-healing-browser-agent": ["Task and web page", "LLM picks each step once", "Save selectors and fingerprints", "Replay with no LLM calls", "Repair steps that broke", "Save the repaired path"],
+  "ai-directed-courses-and-books": ["Decide what to make", "AI writes courses and books", "AI builds the websites", "Publish online", "Checkout through Polar", "Key opens the purchase"],
   "vak-agent-skills": ["Agent and its tools", "Threat model", "Default-deny policy", "Policy review", "Hardened hook config", "Verified audit log"],
   "job-board-search": ["Keywords and locations", "Lever, Ashby, Greenhouse and more", "Whole-word filter", "jobs.json and jobs.html", "Resume score against a JD"],
   "antigravity-downloader": ["Paste a link or schedule", "SQLite job queue", "yt-dlp download", "ffmpeg merge or convert", "Resume after restart"],
