@@ -6,7 +6,7 @@ export default function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-surface-elevated py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader id="faq-title" index="06" label="About" title="Quick answers" />
+        <SectionHeader id="faq-title" index="07" label="About" title="Quick answers" />
         <dl className="grid gap-x-12 gap-y-8 md:grid-cols-2">
           {faqs.map((item) => (
             <div key={item.q} className="border-t border-border pt-5">
