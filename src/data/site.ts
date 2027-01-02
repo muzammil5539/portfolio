@@ -1,6 +1,6 @@
 /** Single source of truth for identity, contact details and SEO/LLM copy. Edit here, not in components. */
 export const site = {
-  url: "https://muzammil5539.vercel.app",
+  url: "https://muzammil-nawaz-khan.vercel.app",
   name: "Muzammil Nawaz Khan",
   role: "AI Engineer",
   tagline: "AI systems that ship, and keep working after launch.",

@@ -28,7 +28,7 @@ export function ogImage({ eyebrow, title, subtitle }: { eyebrow: string; title: 
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#A1A1AA" }}>
           <span>Muzammil Nawaz Khan · AI Engineer</span>
-          <span>muzammil5539.vercel.app</span>
+          <span>muzammil-nawaz-khan.vercel.app</span>
         </div>
       </div>
     ),
