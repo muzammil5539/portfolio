@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-6xl">{project.title}</h1>
             <p className="font-mono text-lg text-accent-text">{project.outcome}</p>
             <p className="max-w-3xl text-lg text-text-secondary">{project.description}</p>
-            {(project.github || project.live) && (
+            {(project.github || project.live || project.links) && (
               <div className="flex flex-wrap gap-3">
                 {project.github && (
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-primary px-5 text-sm font-semibold text-on-accent">
@@ -75,6 +75,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     <ExternalLink size={16} aria-hidden="true" /> Live demo
                   </a>
                 )}
+                {project.links?.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-foreground px-5 text-sm font-semibold text-foreground hover:bg-surface-hover">
+                    <ExternalLink size={16} aria-hidden="true" /> {link.label}
+                  </a>
+                ))}
               </div>
             )}
           </header>

@@ -80,6 +80,7 @@ export function llmsFullTxt(): string {
       `Stack: ${p.stack.join(", ")}`,
       ...(p.github ? [`Code: ${p.github}`] : []),
       ...(p.live ? [`Live: ${p.live}`] : []),
+      ...(p.links ?? []).map((l) => `${l.label}: ${l.href}`),
       "",
     );
   }
