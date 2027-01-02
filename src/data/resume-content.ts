@@ -91,7 +91,7 @@ export const projects = {
   vak: {
     title: "Verifiable Agent Kernel (VAK)",
     stack: "Rust, Python, Cedar/ABAC, WASM, MCP",
-    text: "Rust library that checks every tool call an LLM agent proposes against default-deny policy (Cedar or YAML ABAC), writes the decision to an RFC 9162 Merkle audit log before the call runs, and returns an Ed25519-signed receipt anyone can verify. Signed WASM skills run in a Wasmtime sandbox. Released 0.4.0 on crates.io (vak, vak-cli) and PyPI, with an MCP server and examples for LangGraph, the OpenAI Agents SDK and the Claude Agent SDK.",
+    text: "Rust library that checks every tool call an LLM agent proposes against default-deny policy (Cedar or YAML ABAC), writes the decision to an RFC 9162 Merkle audit log before the call runs, and returns an Ed25519-signed receipt anyone can verify. Signed WASM skills run in a Wasmtime sandbox. Released on crates.io (vak, vak-cli) and PyPI, now at 0.5.0, with an MCP server and examples for LangGraph, the OpenAI Agents SDK and the Claude Agent SDK.",
     links: [
       { label: "GitHub", url: "github.com/muzammil5539/Verifiable-Agent-Kernel-VAK-" },
       { label: "crates.io", url: "crates.io/crates/vak" },
@@ -102,7 +102,7 @@ export const projects = {
   acc: {
     title: "Agent Control Centre",
     stack: "Rust, egui, Claude Code hooks, webhooks",
-    text: "Native desktop app for Linux and Windows that puts every AI coding agent on a machine in one always-on-top window. Agents request approval and wait, with the exact command, a risk level and an expiry that never auto-approves; answers are bound to one request and cannot be replayed. Pause, resume and stop agents, track per-session token cost, and get alerts when two agents edit the same file. Tagged releases through v0.3.0.",
+    text: "Native desktop app for Linux and Windows that puts every AI coding agent on a machine in one always-on-top window. Agents request approval and wait, with the exact command, a risk level and an expiry that never auto-approves; answers are bound to one request and cannot be replayed. Pause, resume and stop agents, track per-session token cost, and get alerts when two agents edit the same file. Latest release: v0.4.0.",
     links: [{ label: "GitHub", url: "github.com/muzammil5539/agent-control-centre" }],
   },
   vakSkills: {

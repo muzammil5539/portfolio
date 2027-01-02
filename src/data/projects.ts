@@ -40,9 +40,9 @@ export const projects: Project[] = [
     title: "Verifiable Agent Kernel (VAK)",
     category: "genai",
     size: "lg",
-    outcome: "v0.4.0 on crates.io and PyPI · signed receipts",
+    outcome: "v0.5.0 on crates.io and PyPI · signed receipts",
     description:
-      "Rust library that sits between an LLM agent and its tools. Every tool call the agent proposes is checked against default-deny policy (Cedar or YAML ABAC), written to a tamper-evident Merkle audit log before it runs, and returned with an Ed25519-signed receipt that anyone can verify with the public key alone. The first public release, 0.4.0, ships the Rust crate, the vak command line tool with an MCP server, and a Python SDK.",
+      "Rust library that sits between an LLM agent and its tools. Every tool call the agent proposes is checked against default-deny policy (Cedar or YAML ABAC), written to a tamper-evident Merkle audit log before it runs, and returned with an Ed25519-signed receipt that anyone can verify with the public key alone. It ships as a Rust crate, the vak command line tool with an MCP server, and a Python SDK. The current release, 0.5.0, is a security release.",
     problem:
       "LLM agents act through tools with real side effects, and afterwards there is rarely proof of what was allowed, what actually ran, or whether the log was edited. Teams need every call checked before it runs and a record a third party can verify.",
     approach: [
@@ -53,7 +53,9 @@ export const projects: Project[] = [
       "RFC 9162 Merkle audit log with signed tree heads, stored in memory, JSONL or SQLite",
     ],
     results: [
-      "0.4.0 published: vak and vak-cli on crates.io, verifiable-agent-kernel on PyPI, binaries for Linux, macOS and Windows",
+      "0.5.0 published: vak and vak-cli on crates.io, verifiable-agent-kernel on PyPI, binaries for Linux, macOS and Windows",
+      "0.5.0 makes the framework adapters and Python helpers deny by default, reads policy files strictly and allows one writer per audit log",
+      "New in 0.5.0: quorum approval for high-risk tools, a signed skill registry, and information-flow labels in the Python SDK",
       "Adds about 30 µs to an allowed call with the log in memory, about 0.5 ms when flushed to disk",
       "Examples for LangGraph, the OpenAI Agents SDK and the Claude Agent SDK; fuzz targets run nightly",
       "Documentation site built with mdBook",
@@ -72,7 +74,7 @@ export const projects: Project[] = [
     size: "lg",
     outcome: "Approve, pause and stop every AI agent from one window",
     description:
-      "Native desktop app in Rust and egui that keeps every AI agent on a machine in one small always-on-top window. Agents ask it for permission and wait for an answer, shown with the exact command, a risk level and an expiry that never auto-approves. Launch, pause, resume and stop agents, see what each one costs, and get native notifications. Runs on Linux and Windows, with a free community edition and a Pro edition.",
+      "Native desktop app in Rust and egui that keeps every AI agent on a machine in one small always-on-top window. Agents ask it for permission and wait for an answer, shown with the exact command, a risk level and an expiry that never auto-approves. Launch, pause, resume and stop agents, see what each one costs, and get native notifications. Runs on Linux and Windows. The app is free, and a one-time Pro licence adds more controls.",
     problem:
       "Running several coding agents at once means approvals and failures get missed across scattered terminals, and there is no single place to see what each agent is doing or what it costs.",
     approach: [
@@ -80,10 +82,10 @@ export const projects: Project[] = [
       "Each answer is bound to one request, cannot be replayed, and an unanswered request expires instead of being approved",
       "Pause and resume with real SIGSTOP/SIGCONT on the whole process group on Linux; Stop on Windows",
       "Per-agent history, workspaces with git status, and an alert when two agents change the same file",
-      "Pro edition: protected files, deny-rule packs, budget caps that hold an agent, diffs in approvals, and webhooks to Slack, Discord or ntfy",
+      "Pro: protected files, deny-rule packs, budget caps that hold an agent, diffs in approvals, phone approvals over Telegram, undo points, and webhooks to Slack, Discord or ntfy",
     ],
     results: [
-      "Tagged releases on GitHub through v0.3.0; 0.4.0 brings the new tabbed layout and the Pro edition",
+      "0.4.0 released with a new five-section layout, a step-by-step user guide and the Pro features, as a .deb and archives for Linux and Windows",
       "Token use and API-equivalent cost per Claude Code session, read from its transcript",
       "Licence keys are checked offline, so nothing phones home",
     ],
@@ -426,6 +428,35 @@ export const projects: Project[] = [
     image: "/projects/workflows/freight-rates-predictor.svg",
     workflow: "/projects/workflows/freight-rates-predictor.svg",
     github: "https://github.com/muzammil5539/Machine-Learning-Engineer-Assessment-Ena-Spotter",
+  },
+  {
+    id: "self-healing-browser-agent",
+    title: "Self-Healing Browser Agent",
+    category: "genai",
+    size: "sm",
+    outcome: "Learns a task once, then replays it with 0 LLM calls",
+    description:
+      "Browser agent in Python and Playwright that learns a task once with an LLM, replays it with no LLM calls, repairs itself when the website changes, and saves the repair for the next run. Every run logs its LLM calls, tokens and estimated cost.",
+    problem:
+      "Agents that ask an LLM at every step pay for the same task on every run, while fixed browser scripts break as soon as a site changes its ids, classes or buttons.",
+    approach: [
+      "Reads each page into a short numbered list of inputs, buttons, links and repeated text, so the model points at an index instead of inventing a selector",
+      "Turns each chosen element into the most stable selector that matches only that element, and keeps a fingerprint of it",
+      "On replay, a broken step is repaired by fingerprint matching first; one narrow LLM call is made only when there is no clear match",
+      "SQLite stores versioned workflows and a log of every run",
+      "Passwords are filled in at run time and never saved in the learned path",
+    ],
+    results: [
+      "In the bundled demo, learning takes 5 LLM calls and the replay takes none",
+      "After the demo site is redesigned, 4 of 5 saved selectors break: 3 are repaired by rule and 1 with a single LLM call, and the next run is back to none",
+      "The demo uses a free offline stand-in for the LLM, so its costs are estimates; any OpenAI-compatible API can be set instead",
+      "Unit tests and two end-to-end browser tests run in CI",
+    ],
+    stack: ["Python", "Playwright", "SQLite", "OpenAI-compatible API", "pytest", "GitHub Actions"],
+    tags: ["Python", "Playwright", "Browser agent", "LLM", "SQLite"],
+    image: "/projects/workflows/self-healing-browser-agent.svg",
+    workflow: "/projects/workflows/self-healing-browser-agent.svg",
+    github: "https://github.com/muzammil5539/self-healing-browser-agent",
   },
   {
     id: "vak-agent-skills",
