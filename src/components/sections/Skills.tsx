@@ -14,7 +14,7 @@ export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader id="skills-title" index="03" label="Skills" title="What I build with" />
+        <SectionHeader id="skills-title" index="04" label="Skills" title="What I build with" />
         <Reveal as="div" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group) => (
             <RevealItem key={group.title} className="min-w-0 rounded-[20px] border border-border bg-surface p-6">

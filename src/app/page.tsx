@@ -5,6 +5,7 @@ import ConnectPrompt from "@/components/layout/ConnectPrompt";
 import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
+import OpenSource from "@/components/sections/OpenSource";
 import Skills from "@/components/sections/Skills";
 import LatestPosts from "@/components/sections/LatestPosts";
 import Credentials from "@/components/sections/Credentials";
@@ -23,6 +24,7 @@ export default function Home() {
         <Hero />
         <Projects />
         <Experience />
+        <OpenSource />
         <Skills />
         <LatestPosts />
         <Credentials />

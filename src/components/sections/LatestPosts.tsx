@@ -12,7 +12,7 @@ export default function LatestPosts() {
     <section id="writing" aria-labelledby="writing-title" className="bg-surface-elevated py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeader id="writing-title" index="04" label="Writing" title="Notes on LLMs and agents" />
+          <SectionHeader id="writing-title" index="05" label="Writing" title="Notes on LLMs and agents" />
           <Link href="/blog" className="mb-12 border-b border-foreground pb-0.5 font-medium text-foreground hover:text-accent-text md:mb-16">
             All posts →
           </Link>

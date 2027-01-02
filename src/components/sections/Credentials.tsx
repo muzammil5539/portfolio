@@ -7,7 +7,7 @@ export default function Certifications() {
   return (
     <section id="certifications" aria-labelledby="credentials-title" className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader index="05" label="Education & credentials" id="credentials-title" title="Education, honors and certifications" />
+        <SectionHeader index="06" label="Education & credentials" id="credentials-title" title="Education, honors and certifications" />
         <div className="flex flex-wrap gap-x-16 gap-y-12">
           <div className="min-w-0 flex-[1_1_320px]">
             <h3 className="font-display text-2xl font-semibold text-foreground">{education.degree}</h3>
