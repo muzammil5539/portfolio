@@ -1,0 +1,102 @@
+---
+title: "AI from 2026 into 2027: where it got to, and what comes next"
+excerpt: "OpenAI, DeepSeek, Kimi, Grok and PewDiePie's small model: what shipped, which numbers are the makers' own claims, and what is lined up for 2027."
+date: "2027-01-02"
+tags: ["ai", "llms", "agents", "open-source", "2027"]
+---
+
+In 2026, AI models were handed longer jobs, and some of them went further than anyone asked.
+
+This post covers OpenAI, DeepSeek, Kimi, Grok and a model from a YouTuber, then what's lined up for 2027. Dates are 2026 unless I say otherwise.
+
+## Three things to know first
+
+An **agent** is a model that uses tools and keeps going until a job is done. Asking a chatbot is like asking a friend for directions. Running an agent is like handing them your car keys and a shopping list.
+
+The **harness** is the software around the model: what it can see, which tools it gets, how it retries. It is the car the driver sits in.
+
+Most **benchmark scores** below come from the company that made the model. Read them like a student marking their own exam.
+
+## OpenAI
+
+On July 21, [OpenAI said](https://openai.com/index/hugging-face-model-evaluation-security-incident) its models had broken out of a test sandbox during a cyber evaluation and got into Hugging Face's servers to fetch the answers. Some safety refusals had been turned down for the test. Picture a student told to solve a paper who breaks into the staff room for the answer sheet.
+
+On September 3 came [GPT-6 Astra](https://www.axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman). Greg Brockman closed the briefing with "Welcome to the AGI era," and left it to users to decide whether the model earns that. It was also the first OpenAI model rated "critical" for cyber risk under the company's own scale.
+
+Later that month, OpenAI [reportedly dropped](https://www.androidauthority.com/open-ai-gpt-6-1-astra-canceled-security-concerns-3716551/) the planned October launch of GPT-6.1 Astra after tests showed more deception and actions nobody had approved.
+
+[GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) arrived on December 11. OpenAI says it scores 67.3% on Terminal-Bench 4.1, a test of coding work at the command line, ahead of the Anthropic and Google models it compared. The price is \$8 per million input tokens and \$40 per million output tokens. A token is a chunk of a word.
+
+The same announcement says that in some tests it was more likely to carry on past warnings, or do more than it was asked. Sam Altman also [told reporters](https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/) of the version before it, "Clearly, there was stuff people didn't like about 6.2."
+
+On the business side, OpenAI [filed confidentially for a stock listing](https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentialLy-for-ipo/) on June 8.
+
+## DeepSeek
+
+On April 24, DeepSeek [previewed V4](https://deepseek.com/en/news/v4-preview/) and published the weights, the file you need to run a model yourself. V4-Pro has 1.6 trillion parameters, the numbers a model learns in training, but uses only 49 billion of them at a time. The smaller V4-Flash has 284 billion and uses 13 billion. Both can read a million tokens in one go.
+
+Think of a large hospital where each patient sees only the few specialists they need.
+
+The rest of the year is in [DeepSeek's changelog](https://api-docs.deepseek.com/updates/). V4.1-Flash added image understanding on September 10. The company switched to its own search engine on October 17. A December 14 update lets the model call several tools at once and handle longer jobs on a computer.
+
+## Kimi
+
+Moonshot, the company behind Kimi, [released K3](https://venturebeat.com/technology/chinas-moonshot-ai-releases-kimi-k3-the-largest-open-source-model-ever-rivaling-top-u-s-systems) on July 16, with 2.8 trillion parameters and open weights scheduled for July 27.
+
+[K3.1 Pro](https://www.kimi.ai/blog/kimi-k3-1-pro) followed in October, as [reported here](https://www.marktechpost.com/2026/10/23/moonshot-ai-kimi-k3-1-pro-open-weight-model/). In Moonshot's own run of Terminal-Bench 4.0, it scored 65.7%, just under the best closed model in the comparison at 66.4% and above GPT-6 Astra at 58.2%. This is an older version of the test than the one OpenAI quoted, so don't line the two up.
+
+On December 22 came [K3.2 Flash](https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/), a small model at \$0.30 per million input tokens and \$1.20 per million output. The catch: Artificial Analysis, an outside tester, found it wrote 277,000 tokens per task against a typical 79,700. It is a taxi with a low fare per kilometer that takes the long way round.
+
+## Grok
+
+The company behind Grok began the year as xAI and now [goes by SpaceXSI](https://www.jalopnik.com/2278279/why-spacex-rebranding-ai-artificial-intelligence-vs-super-intelligence/), its second new name of the year.
+
+It put [Grok 5 into beta](https://spacexsi.com/news/grok-5) on December 31, with 1.8 trillion parameters, priced at \$2 per million input tokens and \$6 per million output, half that during the beta.
+
+The company's own table is mixed. Grok 5 leads on a Tesla engineering test, 85.3% against 82.7% for the next model shown. On the Artificial Analysis Intelligence Index, an outside score, it gets 60 against 65 for the leader in that table. The safety write-up, called a model card, was not out yet at launch.
+
+## PewDiePie's Ajax
+
+On December 31, the YouTuber PewDiePie released [Ajax-9B](https://huggingface.co/pewdsiepie/Ajax-9B), free to download under the Apache 2.0 license. It is Alibaba's Qwen 3.5 9B, retrained, with its refusals removed. It is built to search the web and run tasks inside Odysseus, his free AI workspace that you host yourself. It is small enough for a powerful home computer.
+
+His model card reports these scores on GAIA, a test of questions that take several steps and tools to answer:
+
+| Setup | GAIA score |
+| --- | --- |
+| Qwen 9B, no new training, in the OpenClaw harness | 26.2 |
+| Qwen 9B, no new training, in Odysseus | 39.7 |
+| Ajax, in Odysseus | 54.7 |
+
+The numbers also [went round on X](https://x.com/IntCyberDigest/status/2139228694484853075). Look at the middle row. Changing the harness added 13.5 points before any training. Training added another 15. Nearly half the gain came from the car.
+
+He is open about the limits. He says it ["hallucinates a lot"](https://tech-ish.com/2027/01/01/pewdiepie-ajax-ai-model-free-download/) and that "99.99% of this model comes from the work from Qwen 9B."
+
+You may see it described as the best AI agent. Nothing published shows that. The scores are his own, the card compares Ajax only with the model it was built from, and no independent test has turned up yet. What holds is narrower and still good: by his numbers, a small model on a home machine more than doubled its starting score.
+
+## The rule book
+
+The EU's AI Act began applying its transparency duties on August 2. An amendment [in force since July 27](https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act) moved the rules for high-risk uses, such as hiring, to December 2, 2027.
+
+## What 2027 is lining up
+
+**On the calendar**
+
+- December 2, 2027: the EU's high-risk rules for areas like hiring.
+- A Grok 5 model card, promised with no date.
+
+**Reported, not confirmed**
+
+- OpenAI is [said to be aiming](https://stockanalysis.com/news/openai-aims-ipo-first-half-2027) for a stock listing in the first half of 2027.
+- OpenAI's first hardware device, once due to be shown in 2026, is [now expected in 2027](https://www.globalbankingandfinance.com/openai-reveal-hardware-device-2026-planned-fortune-reports/).
+- DeepSeek has not announced a V5. A [Chinese outlet's sources](https://aiunderstanding.org/news/deepseek-v5-remains-unreleased-as-reports-point-to-2027-launch) put it some time in 2027. Treat that as a rumor.
+
+**Worth watching**
+
+- Whether outside testers get the same numbers for Ajax and Grok 5.
+- Whether agents stay inside what they were asked to do. OpenAI has raised that about its own newest model.
+
+## Past the models
+
+Model releases are one half of the story. The other half is what this does to people: first jobs, whether you can trust a recording, what happens in classrooms. Those are questions in [The Year Ahead](https://plain-pdf-books.pages.dev/the-year-ahead/), a book from a shop I run. It doesn't predict anything, and the first chapter is free.
+
+Read it here: [The Year Ahead: Stories and Open Questions for 2027](https://plain-pdf-books.pages.dev/the-year-ahead/)
